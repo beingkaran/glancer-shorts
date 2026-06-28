@@ -1,41 +1,58 @@
 #!/usr/bin/env python3
-"""Generate Glancer-branded app icons from glancer-ai/public/glancer-mark.svg."""
+"""Generate Glancer-branded app icons (PIL only — no cairo dependency)."""
 
 from pathlib import Path
-import cairosvg
-from PIL import Image
-import io
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-MARK = Path(__file__).resolve().parent.parent.parent / "glancer-ai" / "public" / "glancer-mark.svg"
-BG = "#000814"
+BG = (0, 8, 20, 255)
+PURPLE = (124, 58, 237)
+CYAN = (6, 182, 212)
 
 
-def render_mark(size: int, padding: float = 0.18) -> Image.Image:
-    inner = int(size * (1 - padding * 2))
-    png = cairosvg.svg2png(url=str(MARK), output_width=inner, output_height=inner)
-    mark = Image.open(io.BytesIO(png)).convert("RGBA")
-    canvas = Image.new("RGBA", (size, size), BG)
-    ox = (size - inner) // 2
-    canvas.paste(mark, (ox, ox), mark)
-    return canvas
+def draw_mark(size: int) -> Image.Image:
+    img = Image.new("RGBA", (size, size), BG)
+    d = ImageDraw.Draw(img)
+    cx = cy = size // 2
+    r_outer = int(size * 0.31)
+    r_inner = int(size * 0.18)
+
+    # Gradient-ish rings (purple → cyan layers)
+    for i, (r, color, w) in enumerate([
+        (r_outer, PURPLE, max(2, size // 80)),
+        (r_inner, (*CYAN[:3], 115), max(1, size // 120)),
+    ]):
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=color, width=w)
+
+    # Radar sweep wedge (subtle)
+    d.pieslice([cx - r_outer, cy - r_outer, cx + r_outer, cy + r_outer],
+               start=-45, end=0, fill=(*PURPLE, 40))
+
+    # Sweep line
+    ex = cx + int(r_outer * 0.72)
+    ey = cy - int(r_outer * 0.72)
+    d.line([(cx, cy), (ex, ey)], fill=PURPLE, width=max(3, size // 55))
+
+    # Center + tip dots
+    dr = max(4, size // 32)
+    d.ellipse([cx - dr, cy - dr, cx + dr, cy + dr], fill=PURPLE)
+    d.ellipse([ex - dr, ey - dr, ex + dr, ey + dr], fill=CYAN)
+
+    return img
 
 
 def save_all():
     ASSETS.mkdir(exist_ok=True)
-    icon = render_mark(1024, 0.22)
-    icon.save(ASSETS / "icon.png")
-    splash = render_mark(512, 0.12)
-    splash.save(ASSETS / "splash-icon.png")
-    fg = render_mark(1024, 0.15)
-    fg.save(ASSETS / "android-icon-foreground.png")
-    mono = render_mark(1024, 0.15)
-    mono.save(ASSETS / "android-icon-monochrome.png")
-    bg = Image.new("RGBA", (1024, 1024), BG)
-    bg.save(ASSETS / "android-icon-background.png")
-    # favicon for web
-    render_mark(48).save(ASSETS / "favicon.png")
+    for name, sz in [
+        ("icon.png", 1024),
+        ("splash-icon.png", 512),
+        ("android-icon-foreground.png", 1024),
+        ("android-icon-monochrome.png", 1024),
+        ("favicon.png", 48),
+    ]:
+        draw_mark(sz).save(ASSETS / name)
+    Image.new("RGBA", (1024, 1024), BG).save(ASSETS / "android-icon-background.png")
     print("Icons saved to", ASSETS)
 
 

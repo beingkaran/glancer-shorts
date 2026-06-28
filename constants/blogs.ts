@@ -1,0 +1,14 @@
+import type { BlogCard } from '../lib/types';
+
+const ORIGIN = 'https://glancerai.com';
+
+export const BLOG_CARDS: BlogCard[] = [
+  { id: 'observability-vs-monitoring', title: 'Observability vs Monitoring: Why the Difference Actually Matters', subtitle: "Monitoring tells you something is broken. Observability tells you why.", category: 'Observability', readTime: 8, emoji: '🔭', colors: ['#0a1628', '#1e3a8a', '#2563eb'], url: `${ORIGIN}/blog/observability-vs-monitoring` },
+  { id: 'four-golden-signals', title: 'The Four Golden Signals Every SRE Should Track', subtitle: 'Latency, traffic, errors, and saturation — the minimal set that keeps systems alive.', category: 'SRE', readTime: 7, emoji: '📊', colors: ['#1a0533', '#4c1d95', '#7c3aed'], url: `${ORIGIN}/blog/four-golden-signals` },
+  { id: 'distributed-tracing-explained', title: 'Distributed Tracing Explained', subtitle: 'Follow a request across microservices and find where latency hides.', category: 'Tracing', readTime: 10, emoji: '🔗', colors: ['#0a2240', '#0e4d8a', '#0284c7'], url: `${ORIGIN}/blog/distributed-tracing-explained` },
+  { id: 'slo-sla-sli-practical-guide', title: 'SLOs, SLAs & SLIs: A Practical Guide', subtitle: 'Turn reliability into a measurable resource with error budgets.', category: 'SRE', readTime: 9, emoji: '🎯', colors: ['#2d0a2e', '#831843', '#ec4899'], url: `${ORIGIN}/blog/slo-sla-sli-practical-guide` },
+  { id: 'aiops-alert-correlation-noise-reduction-intermediate', title: 'AIOps Alert Correlation & Noise Reduction', subtitle: 'From hundreds of alerts to one actionable incident.', category: 'AIOps', readTime: 8, emoji: '🔔', colors: ['#0d2400', '#166534', '#16a34a'], url: `${ORIGIN}/blog/aiops-alert-correlation-noise-reduction-intermediate` },
+  { id: 'ai-observability-beginner-intro', title: 'AI Observability: A Beginner Introduction', subtitle: 'What to measure when your application runs on LLMs.', category: 'AIOps', readTime: 9, emoji: '🧠', colors: ['#1a0533', '#6d28d9', '#a855f7'], url: `${ORIGIN}/blog/ai-observability-beginner-intro` },
+  { id: 'datadog-vs-newrelic-deep-comparison-2026', title: 'Datadog vs New Relic: Deep Comparison 2026', subtitle: 'An honest shootout on features, pricing, and fit.', category: 'APM', readTime: 12, emoji: '🏁', colors: ['#000f40', '#1e3a8a', '#3b82f6'], url: `${ORIGIN}/blog/datadog-vs-newrelic-deep-comparison-2026` },
+  { id: 'ebpf-llms-next-frontier-intelligent-observability-expert', title: 'eBPF + LLMs: The Next Frontier in Observability', subtitle: 'Kernel telemetry meets intelligent runbooks.', category: 'Observability', readTime: 11, emoji: '⚡', colors: ['#1c1200', '#78350f', '#d97706'], url: `${ORIGIN}/blog/ebpf-llms-next-frontier-intelligent-observability-expert` },
+];

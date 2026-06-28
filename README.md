@@ -18,11 +18,21 @@ Separate project; does not modify `glancer-ai`.
 
 ```bash
 cd glancer-shorts
-npm install
+npm install          # uses legacy-peer-deps via .npmrc
 npm start
 ```
 
-Then press `i` for iOS Simulator or `a` for Android emulator, or scan the QR code with **Expo Go**.
+Then press **`i`** for iOS Simulator, **`a`** for Android emulator, or scan the QR code with **Expo Go**.
+
+If the simulator shows a blank screen or Metro errors:
+
+```bash
+# kill any stale Metro process on port 8081
+lsof -ti:8081 | xargs kill -9
+
+# clear cache and relaunch iOS
+npx expo start --clear --ios
+```
 
 ## Build for stores
 

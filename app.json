@@ -24,9 +24,9 @@
         "backgroundImage": "./assets/android-icon-background.png"
       }
     },
-    "plugins": ["expo-router"],
-    "experiments": {
-      "typedRoutes": true
-    }
+    "plugins": [
+      "expo-router",
+      "expo-image"
+    ]
   }
 }
